@@ -1,0 +1,20 @@
+# --- Python ---
+__pycache__/
+*.pyc
+
+# --- Ambiente virtual ---
+.venv/
+venv/
+
+# --- Arquivos gerados pelo jogo ---
+# (progresso de quem jogou; o pickle nunca deve ser compartilhado)
+dados/save.pkl
+dados/diario.txt
+# Descomente a linha abaixo se NÃO quiser subir o ranking.csv com as suas pontuações:
+# dados/ranking.csv
+
+# --- Editor e sistema ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
