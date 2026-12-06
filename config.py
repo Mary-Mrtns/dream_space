@@ -19,6 +19,21 @@ GANHO_CONVERSAO = 15         # R5
 CUSTO_SCANNER = 5            # R9 (sucatas)
 CHANCE_EVENTO = 0.30         # R8
 
+# melhorias da nave
+
+# # chave: (nome, custos em sucatas). A tupla de custos tem um valor por nível:
+# o 1º nível custa custos[0], o 2º custa custos[1], e o nível máximo é len(custos).
+MELHORIAS = {
+    "tanque_combustivel": ("Tanque de combustível", (4, 6)),
+    "tanque_oxigenio": ("Tanque de oxigênio", (5, 7)),
+    "propulsor": ("Propulsor eficiente", (5, 8)),
+}
+# qual recurso cada melhoria de tanque guarda
+TANQUES = {"tanque_combustivel": "combustivel", "tanque_oxigenio": "oxigenio"}
+BONUS_TANQUE = 25             # cada nível de tanque aumenta a capacidade em 25 (e já vem abastecido)
+DESCONTO_COMBUSTIVEL = 0.20   # cada nível do propulsor poupa 20% do combustível do salto
+DESCONTO_OXIGENIO = 1         # 1 de oxigênio por salto
+
 # planetas
 # Tupla de tipos de planetas comuns (não muda nunca)
 TIPOS_COMUNS = ("Rochoso", "Gelado", "Vulcânico", "Oceânico")
