@@ -12,6 +12,7 @@ def novo_estado(nome):
         "oxigenio": config.OXIGENIO_INICIAL,
         "inventario": {"cristal": 0, "gelo": 0, "sucata": 0},
         "scanner": False,
+        "melhorias": {chave: 0 for chave in config.MELHORIAS},   # nível de cada melhoria
         "turnos": 0,
         "local": 0,                                    # índice em "planetas"
         "planetas": galaxia.criar_galaxia(),
@@ -19,6 +20,15 @@ def novo_estado(nome):
         "fim": None,                                   # None, "vitoria" ou "derrota"
     }
 
+def capacidade(estado, recurso):
+    # Capacidade máxima de "combustivel" ou "oxigenio", contando os tanques instalados.
+    for chave, guardado in config.TANQUES.items():
+        if guardado == recurso:
+            return config.MAX_RECURSO + config.BONUS_TANQUE * estado["melhorias"][chave]
+
+def capacidades(estado):
+    # Devolve a tupla (capacidade de combustível, capacidade de oxigênio).
+    return capacidade(estado, "combustivel"), capacidade(estado, "oxigenio")
 
 def verificar_fim(estado):
     # R11: devolve "vitoria", "derrota" ou None.
