@@ -51,9 +51,18 @@ def planeta_atual(estado):
 
 
 def calcular_custo(origem, destino):
-    # Combustível gasto no salto = distância entre as posições (R2).
+    # Combustível gasto no salto = distância entre as posições.
     return max(1, round(math.dist(origem["pos"], destino["pos"])))
 
+def custo_do_salto(estado, destino):
+    # Combustível do salto já com o desconto do propulsor eficiente.
+    base = calcular_custo(planeta_atual(estado), destino)
+    desconto = config.DESCONTO_COMBUSTIVEL * estado["melhorias"]["propulsor"]
+    return max(1, round(base * (1 - desconto)))
+
+def oxigenio_do_salto(estado):
+    # Oxigênio do salto, reduzido pelo propulsor eficiente (nunca menos que 1).
+    return max(1, config.CUSTO_SALTO_OXIGENIO - config.DESCONTO_OXIGENIO * estado["melhorias"]["propulsor"])
 
 def descrever_recursos(tipo):
     # Texto com os recursos de um tipo de planeta (usado pelo scanner).
@@ -65,12 +74,11 @@ def descrever_recursos(tipo):
 
 def listar_destinos(estado):
     # Lista os destinos possíveis como tuplas (indice, nome, custo, descricao).
-    origem = planeta_atual(estado)
     destinos = []
     for indice, planeta in enumerate(estado["planetas"]):
         if indice == estado["local"] or planeta["tipo"] == "Nave" or not planeta["visivel"]:
             continue
-        custo = calcular_custo(origem, planeta)
+        custo = custo_do_salto(estado, planeta)
         if estado["scanner"]:
             descricao = f"{planeta['tipo']} ({descrever_recursos(planeta['tipo'])})"
         else:
@@ -84,16 +92,17 @@ def listar_destinos(estado):
 def saltar(estado, indice):
     # R2: salta para o planeta `indice`. Devolve (deu_certo, mensagens).
     destino = estado["planetas"][indice]
-    custo = calcular_custo(planeta_atual(estado), destino)
+    custo = custo_do_salto(estado, destino)
+    oxigenio = oxigenio_do_salto(estado)
     if estado["combustivel"] < custo:
         return False, [f"Combustível insuficiente: o salto custa {custo}."]
 
     estado["combustivel"] -= custo
-    estado["oxigenio"] = max(0, estado["oxigenio"] - config.CUSTO_SALTO_OXIGENIO)
+    estado["oxigenio"] = max(0, estado["oxigenio"] - oxigenio)
     estado["local"] = indice
     estado["turnos"] += 1
     return True, [f"Salto concluído! Gastou {custo} de combustível e "
-                  f"{config.CUSTO_SALTO_OXIGENIO} de oxigênio. Você chegou em {destino['nome']}."]
+                  f"{oxigenio} de oxigênio. Você chegou em {destino['nome']}."]
 
 
 def revelar_local(estado, numero_fragmento):
