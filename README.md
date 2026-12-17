@@ -1,11 +1,11 @@
-# 🌌 Dream Space
+# Dream Space
 
 > Jogo de exploração espacial e sobrevivência para o terminal, feito em Python.
 > Você acorda numa nave à deriva, sem memória. Explore planetas, administre oxigênio e combustível e recupere os fragmentos da sua história.
 
 ---
 
-## 📚 Sobre o projeto
+## Sobre o projeto
 
 O **Dream Space** foi desenvolvido como **trabalho acadêmico** da disciplina de **Laboratório de Programação** do curso de **Engenharia de Software (ULBRA)**, no **Trabalho Prático 3 — Projeto de Jogo em Grupo**.
 
@@ -17,7 +17,7 @@ Por ser um projeto de estudo, o código é organizado em **módulos pequenos, co
 
 ---
 
-## 🎮 Como é o jogo
+## Como é o jogo
 
 Você acorda dentro de uma cápsula, em uma nave destroçada, sem lembrar quem é. Para descobrir sua história, é preciso explorar planetas, juntar recursos para continuar vivo e recuperar **8 fragmentos de memória**.
 
@@ -30,16 +30,16 @@ Você acorda dentro de uma cápsula, em uma nave destroçada, sem lembrar quem �
 
 | Resultado | Condição |
 |---|---|
-| ✅ Vitória | recuperar os 8 fragmentos (memória em 100%) |
-| ❌ Derrota | o oxigênio chega a 0, ou o combustível não basta para nenhum salto e não há mais o que explorar ou converter |
+| Vitória | recuperar os 8 fragmentos (memória em 100%) |
+| Derrota | o oxigênio chega a 0, ou o combustível não basta para nenhum salto e não há mais o que explorar ou converter |
 
 ### Recursos
 
 | Recurso | Para que serve |
 |---|---|
-| 🧊 Gelo | convertido em **oxigênio** (+15 cada) |
-| 💎 Cristal | convertido em **combustível** (+15 cada) |
-| 🔩 Sucata | 5 sucatas instalam o **scanner**, que mostra os recursos de cada planeta antes do salto |
+| Gelo | convertido em **oxigênio** (+15 cada) |
+| Cristal | convertido em **combustível** (+15 cada) |
+| Sucata | 5 sucatas instalam o **scanner**, que mostra os recursos de cada planeta antes do salto |
 
 ### Regras principais
 
@@ -56,7 +56,7 @@ Você acorda dentro de uma cápsula, em uma nave destroçada, sem lembrar quem �
 
 ---
 
-## ⚙️ Instalação
+## Instalação
 
 **Requisitos:** Python 3.10 ou mais novo e `pip`.
 
@@ -70,7 +70,7 @@ source .venv/bin/activate       # Linux / Mac
 pip install -r requirements.txt
 ```
 
-## ▶️ Como jogar
+## Como jogar
 
 ```bash
 python main.py
@@ -98,7 +98,7 @@ Durante o jogo, digite o número da opção e aperte Enter:
 
 ---
 
-## 🧩 Estrutura do projeto
+## Estrutura do projeto
 
 ```
 dream_space/
@@ -124,7 +124,7 @@ dream_space/
 
 **Regra do projeto:** os módulos de regras não imprimem nada, e a interface não decide nada. Assim dá para mudar uma parte sem quebrar as outras.
 
-## 🧠 Conceitos de programação aplicados
+## Conceitos de programação aplicados
 
 | Conceito | Onde aparece |
 |---|---|
@@ -145,7 +145,7 @@ dream_space/
 
 ---
 
-## 🚀 Futuras atualizações
+## Futuras atualizações
 
 O Dream Space ainda vai crescer. Ideias planejadas para deixar o jogo mais dinâmico (sem data definida):
 
@@ -161,7 +161,7 @@ Sugestões são bem-vindas.
 
 ---
 
-## 👥 Equipe
+## Equipe
 
 [Mary](https://github.com/Mary-Mrtns) · [@doutran](https://github.com/doutran) · [@ricardoweb789](https://github.com/ricardoweb789)
 
