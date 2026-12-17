@@ -1,4 +1,6 @@
 # Dream Space
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![Status](https://img.shields.io/badge/status-em%20progresso-yellow?style=flat&logo=status)
 
 > Jogo de exploração espacial e sobrevivência para o terminal, feito em Python.
 > Você acorda numa nave à deriva, sem memória. Explore planetas, administre oxigênio e combustível e recupere os fragmentos da sua história.
