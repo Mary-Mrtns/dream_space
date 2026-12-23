@@ -3,6 +3,7 @@ import textwrap
 
 from colorama import Fore, Style, init
 
+import config
 import utils
 
 init(autoreset=True)     # a cor volta ao normal sozinha depois de cada print
@@ -63,17 +64,24 @@ def mostrar_ranking(registros):
 
 
 # tela do jogo
-def mostrar_status(estado, local, porcentagem, lembrados, total):
+ROTULOS_MELHORIAS = {"tanque_combustivel": "Tq. comb.", "tanque_oxigenio": "Tq. oxig.", "propulsor": "Propulsor"}
+
+def mostrar_status(estado, local, porcentagem, lembrados, total, capacidades):
     # Tela principal com os recursos do jogador.
     inv = estado["inventario"]
     print(Fore.CYAN + "=" * LARGURA)
     print(Fore.CYAN + Style.BRIGHT + f" DREAM SPACE | Local: {local['nome']} ({local['tipo']})")
     print(Fore.CYAN + "=" * LARGURA)
-    for rotulo, valor in (("Combustível", estado["combustivel"]), ("Oxigênio   ", estado["oxigenio"])):
-        print(f" {rotulo} {cor_do_valor(valor)}[{barra(valor)}] {valor}/100")
+    cap_combustivel, cap_oxigenio = capacidades          # desempacota a tupla
+    for rotulo, valor, cap in (("Combustível", estado["combustivel"], cap_combustivel),
+                               ("Oxigênio   ", estado["oxigenio"], cap_oxigenio)):
+        print(f" {rotulo} {cor_do_valor(valor * 100 // cap)}[{barra(valor, cap)}] {valor}/{cap}")
     print(f" Memória     {Fore.MAGENTA}[{barra(porcentagem)}] {porcentagem}% ({lembrados}/{total})")
     scanner = "sim" if estado["scanner"] else "não"
     print(f" Cristais: {inv['cristal']} | Gelo: {inv['gelo']} | Sucata: {inv['sucata']} | Scanner: {scanner}")
+    niveis = " | ".join(f"{ROTULOS_MELHORIAS[chave]} {estado['melhorias'][chave]}/{len(custos)}"
+                        for chave, (_, custos) in config.MELHORIAS.items())
+    print(f" Melhorias: {niveis}")
     print("-" * LARGURA)
 
 
@@ -97,7 +105,11 @@ def mostrar_oficina(estado):
     print(f"  Cristais: {inv['cristal']} | Gelo: {inv['gelo']} | Sucata: {inv['sucata']}")
     print("  1 - Cristal -> +15 combustível")
     print("  2 - Gelo    -> +15 oxigênio")
-    print("  3 - Instalar scanner (5 sucatas)")
+    print(f"  3 - Instalar scanner ({config.CUSTO_SCANNER} sucatas)")
+    for numero, (chave, (nome, custos)) in enumerate(config.MELHORIAS.items(), start=4):
+        nivel = estado["melhorias"][chave]
+        preco = f"{custos[nivel]} sucatas" if nivel < len(custos) else "nível máximo"
+        print(f"  {numero} - {nome} (nível {nivel}/{len(custos)}): {preco}")
     print("  0 - Voltar")
 
 
