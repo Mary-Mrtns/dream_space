@@ -40,4 +40,9 @@ def carregar():
     for chave in config.CHAVES_DO_ESTADO:
         if chave not in estado:
             return None
+
+    # saves de versões antigas não têm as melhorias: completa com nível 0
+    melhorias = estado.setdefault("melhorias", {})
+    for chave in config.MELHORIAS:
+        melhorias.setdefault(chave, 0)
     return estado
